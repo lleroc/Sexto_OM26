@@ -81,6 +81,16 @@
                     }
                   } 
                 </div>
+                <div class="col-md-6 mb-3">
+                    <input type="checkbox" class="form-check-input"
+                        formControlName="estado" 
+                    [class.is-invalid]="frmClientes.get('estado')?.invalid && 
+                    frmClientes.get('estado')?.touched"
+                        placeholder="Ingrese el estado" required>
+
+                    <label for="telefono" class="form-label">Estado</label>
+
+                </div>
             </div>
 
              <button type="submit" class="btn btn-primary" [disabled]="!frmClientes.valid">

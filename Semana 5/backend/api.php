@@ -30,6 +30,7 @@ switch ($metodo) {
         $cliente->apellido = $datos["apellido"];
         $cliente->correo = $datos["correo"];
         $cliente->telefono = $datos["telefono"];
+        $cliente->estado = $datos["estado"];
         echo json_encode([
             "estado" => $cliente->insertar()
         ]);
@@ -39,6 +40,9 @@ switch ($metodo) {
         $cliente->apellido = $datos["apellido"];
         $cliente->correo = $datos["correo"];
         $cliente->telefono = $datos["telefono"];
+
+         $cliente->estado = $datos["estado"];
+
         echo json_encode([
             "estado" => $cliente->actualizar()
         ]);

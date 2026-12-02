@@ -23,7 +23,8 @@ export class NuevoCliente implements OnInit {
       nombre:['', Validators.required],
       apellido:['', Validators.required],
       correo: ['', [Validators.required, Validators.email]],
-      telefono:['', Validators.required]
+      telefono:['', Validators.required],
+      estado:''
     })
   }
 
@@ -49,8 +50,12 @@ export class NuevoCliente implements OnInit {
       return
     }
     const cliente:ICliente = this.frmClientes.value
+    if(this.id > 0 ){
+      //actualizar
+      cliente.id = this.id
 
-    this._clienteServicio.insertar(cliente).subscribe(
+      console.log(cliente)
+       this._clienteServicio.editar(cliente).subscribe(
       {
         next : dato =>{
           if(dato.estado){
@@ -65,6 +70,24 @@ export class NuevoCliente implements OnInit {
         }
       }
     );
+    }else{
+      this._clienteServicio.insertar(cliente).subscribe(
+            {
+              next : dato =>{
+                if(dato.estado){
+                  alert('Se guardo con exito')
+                  this.frmClientes.reset();
+                  this.router.navigate(['/'])
+                }
+              },
+              error: error =>{
+                console.log(error)
+                alert('Ocurrio un error al guardar')
+              }
+            }
+          );
+    }
+   
     
 
   }

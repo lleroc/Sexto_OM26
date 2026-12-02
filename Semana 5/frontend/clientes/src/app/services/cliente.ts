@@ -14,16 +14,16 @@ export class Cliente {
         return this._http.get<ICliente[]>(this.ruta)
     }
     uno(id:number):Observable<ICliente>{
-        return this._http.get<ICliente>(this.ruta+'/'+ id)
+        return this._http.get<ICliente>(this.ruta+'?id='+ id)
     }
     insertar(cliente:ICliente):Observable<any>{
         return this._http.post<ICliente>(this.ruta,cliente)
     }
     editar(cliente:ICliente):Observable<any>{
-        return this._http.put<ICliente>(this.ruta + '/' + cliente.id ,cliente)
+        return this._http.put<ICliente>(this.ruta + '?id=' + cliente.id ,cliente)
     }
     eliminar(id:number):Observable<any>{
-        return this._http.delete<ICliente>(this.ruta+'/'+ id)
+        return this._http.delete<ICliente>(this.ruta+'?id='+ id)
     }
 
 }

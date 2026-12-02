@@ -4,4 +4,5 @@ export interface ICliente {
     apellido:string
     correo:string
     telefono:string
+    estado?: boolean
 }

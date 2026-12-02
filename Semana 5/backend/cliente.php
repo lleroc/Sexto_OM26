@@ -12,6 +12,7 @@ class Cliente {
     public $apellido;
     public $correo;
     public $telefono;
+    public $estado;
 
     // Constructor
     public function __construct() {
@@ -22,7 +23,7 @@ class Cliente {
     // LISTAR CLIENTES
     public function listar() {
 
-        $sql = "SELECT * FROM clientes";
+        $sql = "SELECT * FROM clientes WHERE estado = 1";
 
         $resultado = $this->conexion->query($sql);
 
@@ -32,7 +33,7 @@ class Cliente {
     // BUSCAR CLIENTE
     public function buscar() {
 
-        $sql = "SELECT * FROM clientes WHERE id = ?";
+        $sql = "SELECT * FROM clientes WHERE id = ? AND estado = 1";
 
         $stmt = $this->conexion->prepare($sql);
 
@@ -47,17 +48,18 @@ class Cliente {
     public function insertar() {
 
         $sql = "INSERT INTO clientes 
-                (nombre, apellido, correo, telefono)
-                VALUES (?, ?, ?, ?)";
+                (nombre, apellido, correo, telefono, estado)
+                VALUES (?, ?, ?, ?, 1)";
 
         $stmt = $this->conexion->prepare($sql);
 
         $stmt->bind_param(
-            "ssss",
+            "ssssi",
             $this->nombre,
             $this->apellido,
             $this->correo,
-            $this->telefono
+            $this->telefono,
+            $this->estado
         );
 
         return $stmt->execute();
@@ -70,25 +72,39 @@ class Cliente {
                 nombre = ?,
                 apellido = ?,
                 correo = ?,
-                telefono = ?
+                telefono = ?,
+                estado = ?
                 WHERE id = ?";
 
         $stmt = $this->conexion->prepare($sql);
 
         $stmt->bind_param(
-            "ssssi",
+            "ssssii",
             $this->nombre,
             $this->apellido,
             $this->correo,
             $this->telefono,
+            $this->estado,
             $this->id
         );
 
         return $stmt->execute();
     }
+     // Eliminacion Suave CLIENTE
+    public function eliminar() {
+        $sql = "UPDATE clientes SET
+                estado = false
+                WHERE id = ?";
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->bind_param(
+            "i",
+            $this->id
+        );
+        return $stmt->execute();
+    }
 
     // ELIMINAR CLIENTE
-    public function eliminar() {
+    public function eliminarfuerte() {
 
         $sql = "DELETE FROM clientes WHERE id = ?";
 

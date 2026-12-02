@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Cliente } from '../../services/cliente';
 import { ICliente } from '../../interfases/icliente';
 import { RouterLink } from '@angular/router';
-
+import Swal from "sweetalert2"
 @Component({
   imports: [RouterLink],
   selector: 'app-clientes',
@@ -20,7 +20,12 @@ export class Clientes implements OnInit {
   ){}
   
   ngOnInit(): void {
-    this._clienteServicio.todos().subscribe(
+    this.cargatabla()
+  }
+
+cargatabla()
+{
+  this._clienteServicio.todos().subscribe(
       {
         next: datos =>{
           this.listaClientes = datos
@@ -30,7 +35,29 @@ export class Clientes implements OnInit {
         error: error => console.log(error)
       }
     )  
+}
+  eliminar(id:any){
+    Swal.fire({
+      title: "Esta seguro que desea eliminar el cliente?",
+      showCancelButton: true,
+      confirmButtonText: "Eliminar",
+    }).then((result) => {
+      if (result.isConfirmed) 
+      {
+        this._clienteServicio.eliminar(id).subscribe(
+          {
+            next: dato => {
+              if(dato){
+                Swal.fire("Saved!", "", "success");
+                this.cargatabla()
+              }
+              },
+              error:er =>{
+                Swal.fire("Error!", `${er}`, "error");
+              }})}
+      else {
+Swal.fire("Clientes!", "El usuario cancelo la eliminacion", "warning");
+      }
+    });
   }
-
-
 }
