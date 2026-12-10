@@ -5,11 +5,12 @@ import { Admin } from './admin/admin';
 import { Pacientes } from './admin/pacientes/pacientes';
 import { Citas } from './admin/citas/citas';
 import { Reportes } from './admin/reportes/reportes';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
-    { path:'', component:Clientes, pathMatch:'full'  },
+    { path:'', component:Clientes, pathMatch:'full', canActivate:[authGuard]  },
     { path:'nuevo-cliente', component:NuevoCliente },
-    { path:'editar-cliente/:id', component:NuevoCliente },
+    { path:'editar-cliente/:id', component:NuevoCliente, canActivate:[authGuard] },
     {
         path:'seguridad',
         component:Admin,

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Cliente } from '../../services/cliente';
 import { ICliente } from '../../interfases/icliente';
 import { RouterLink } from '@angular/router';
@@ -12,6 +12,8 @@ import Swal from "sweetalert2"
 export class Clientes implements OnInit {
 
   listaClientes:ICliente[] = []
+  protected readonly clienteser = inject(Cliente)
+
 
   constructor(
     private _clienteServicio:Cliente, 

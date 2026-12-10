@@ -1,0 +1,98 @@
+
+.factura {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.encabezado td {
+    width: 50%;
+    vertical-align: top;
+    padding: 20px;
+}
+
+.encabezado p {
+    margin: 7px 0;
+}
+
+h1 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h2 {
+    color: #1e293b;
+    margin-top: 0;
+}
+
+h3 {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.datos-cliente th {
+    background: #f1f5f9;
+    text-align: left;
+}
+
+.detalle th {
+    background: #1e293b;
+    color: white;
+}
+
+.detalle td {
+    text-align: center;
+}
+
+.detalle tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.totales {
+    width: 45%;
+    margin-left: auto;
+    margin-top: 20px;
+}
+
+.totales th {
+    text-align: left;
+    font-weight: normal;
+}
+
+.totales td {
+    text-align: right;
+}
+
+.total {
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+}
+
+.total th, .total td {
+    font-weight: bold;
+}
+
+.pie {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
