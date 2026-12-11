@@ -11,7 +11,7 @@ export const routes: Routes = [
         pathMatch:'full'
     },
     {
-        path:'inicia',
+        path:'inicio',
         component:Inicio
     },
     {
